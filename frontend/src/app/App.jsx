@@ -40,7 +40,7 @@ function App() {
   useEffect(() => {
     if (!userName || !editorReady || !editorRef.current) return
 
-    const provider = new SocketIOProvider("http://localhost:3000", "monaco", ydoc, {
+    const provider = new SocketIOProvider("/", "monaco", ydoc, {
       autoconnect: true,
     })
 

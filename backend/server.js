@@ -5,7 +5,7 @@ import { YSocketIO } from "y-socket.io/dist/server";
 
 const app = express();
 const httpServer = createServer(app);
-
+app.use(express.static("public"));
 const io = new Server(httpServer, {
   cors: {
     origin: "*",
@@ -16,14 +16,13 @@ const io = new Server(httpServer, {
 const ySocketIO = new YSocketIO(io);
 ySocketIO.initialize();
 
-app.get("/", (req, res) => {
-  res.status(200).json({ message: "Server is running" });
-});
 
 app.get("/health", (req, res) => {
   res.status(200).json({ message: "Server is healthy" });
 });
 
-httpServer.listen(3000, () => {
-  console.log("Server is running on port 3000");
+const PORT = process.env.PORT || 3000;
+httpServer.listen(PORT, () => {
+  console.log(`Server is running on http://localhost:${PORT}`);
 });
+
